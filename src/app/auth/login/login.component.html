@@ -1,0 +1,48 @@
+<div class="login-page" role="main" aria-labelledby="login-title">
+    <div class="login-card" role="form" aria-describedby="login-desc">
+      <h1 id="login-title">Iniciar sesión</h1>
+      <p id="login-desc" class="subtitle">Accede con tu correo y contraseña</p>
+  
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" formControlName="email" placeholder="tu@correo.com" autocomplete="username" />
+          <div class="err" *ngIf="emailControl()?.touched && emailControl()?.invalid">
+            <span *ngIf="emailControl()?.errors?.['required']">El email es obligatorio.</span>
+            <span *ngIf="emailControl()?.errors?.['email']">Ingresa un email válido.</span>
+          </div>
+        </div>
+  
+        <div class="field">
+          <label for="password">Contraseña</label>
+          <input id="password" type="password" formControlName="password" placeholder="••••••••" autocomplete="current-password" />
+          <div class="err" *ngIf="passwordControl()?.touched && passwordControl()?.invalid">
+            <span *ngIf="passwordControl()?.errors?.['required']">La contraseña es obligatoria.</span>
+            <span *ngIf="passwordControl()?.errors?.['minlength']">Mínimo 6 caracteres.</span>
+          </div>
+        </div>
+  
+        <div class="field checkbox-field">
+          <label>
+            <input type="checkbox" formControlName="acceptTerms" />
+            <span class="checkbox-label">Acepto los términos y condiciones</span>
+          </label>
+          <div class="err" *ngIf="form.get('acceptTerms')?.touched && form.get('acceptTerms')?.invalid">
+            Debes aceptar los términos y condiciones.
+          </div>
+        </div>
+  
+        <button
+          type="submit"
+          class="btn-primary"
+          [disabled]="loading() || form.invalid"
+          [attr.aria-busy]="loading() ? 'true' : 'false'">
+          <span *ngIf="!loading()">Entrar</span>
+          <span *ngIf="loading()">Cargando…</span>
+        </button>
+  
+        <p class="err server-err" *ngIf="error()">{{ error() }}</p>
+      </form>
+    </div>
+  </div>
+  

@@ -1,0 +1,99 @@
+
+<div class="home">  
+  <header class="toolbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🛍️</span>
+      <strong class="app-title">ComercioWebApp</strong>
+    </div>
+
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <a routerLink="/home" class="nav-link">Inicio</a>      
+    </nav>
+
+    <div class="session" role="region" aria-label="User session">
+      <span class="user">Hola  {{ username }} ({{ role }})</span>
+      <button class="btn small" (click)="logout()" title="Cerrar sesión">Cerrar sesión</button>
+    </div>
+  </header>
+  
+  <div class="page-head">
+    <h1 class="page-title">Lista de Comerciantes</h1>
+
+   
+  </div>
+
+  <!-- CONTENT (tabla etc) -->
+  <section class="panel">
+    <div class="status-row" *ngIf="error() || loading()">
+      <div class="error" *ngIf="error()">{{ error() }}</div>
+      <div class="loading" *ngIf="loading()">Cargando…</div>
+    </div>
+
+    <div *ngIf="rows().length; else empty">
+      <div class="table-wrap">
+        <table class="table" role="table" aria-label="Tabla de comerciantes">
+          <thead>
+            <tr>
+              <th>Nombre o Razón Social</th>
+              <th>Teléfono</th>
+              <th>Correo Electrónico</th>
+              <th>Fecha Registro</th>
+               <th>Establecimientos</th>
+              <th>Estado</th>
+              <th class="actions">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let m of rows(); trackBy: trackById">
+              <td>{{ m.nombre }}</td>
+              <td>{{ m.telefono }}</td>
+              <td>{{ m.email }}</td>
+              <td>{{ m.fecha_registro | date:'yyyy-MM-dd' }}</td>
+              <td>{{ m.establecimientos }}</td>
+              <td>{{ m.estado?.nombre ?? m.estado }}</td>
+              <td class="actions">
+                <button class="btn small" >Ver</button>
+                <button class="btn small" >Editar</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+       <div class="controls">
+      <label class="control-item">
+        Registros por página
+        <select
+          [ngModel]="pageSize()"
+          (ngModelChange)="pageSize.set($event); onSizeChange()">
+          <option [value]="5">5</option>
+          <option [value]="10">10</option>
+          <option [value]="15">15</option>          
+        </select>
+      </label>
+
+      <label class="control-item">
+        Página
+        <input
+          type="number"
+          min="1"
+          [attr.max]="totalPages()"
+          [ngModel]="pageNumber()"
+          (ngModelChange)="goToPage($event)" />
+      </label>
+      
+
+      <div class="pager-buttons control-item" role="group" aria-label="Paginación">
+        <button class="btn" (click)="prev()" [disabled]="pageNumber() === 1">Anterior</button>
+        <button class="btn" (click)="next()" [disabled]="pageNumber() === totalPages()">Siguiente</button>
+      </div>
+
+      <label> Registros totales {{ totalElements() }}</label>
+    </div>
+     
+    </div>
+
+    <ng-template #empty>
+      <div class="empty">No se encontraron comerciantes.</div>
+    </ng-template>
+  </section>
+</div>
